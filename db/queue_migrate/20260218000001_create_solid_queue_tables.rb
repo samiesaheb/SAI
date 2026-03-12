@@ -1,6 +1,6 @@
 class CreateSolidQueueTables < ActiveRecord::Migration[7.1]
   def change
-    create_table :solid_queue_jobs do |t|
+    create_table :solid_queue_jobs, if_not_exists: true do |t|
       t.string :queue_name, null: false
       t.string :class_name, null: false
       t.text :arguments
